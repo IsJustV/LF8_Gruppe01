@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "server-monitor"
+version = "0.1.0"
+description = "Push-basiertes Server-Monitoring (Prototyp): Client, Server, E-Mail-Alert"
+readme = "README.md"
+requires-python = ">=3.10"
+# Der Server kommt bewusst ohne Fremdbibliotheken aus.
+dependencies = []
+
+[project.optional-dependencies]
+# Nur auf dem ueberwachten Client noetig.
+client = ["psutil>=5.9", "paho-mqtt>=2.0"]
+dev = ["psutil>=5.9", "paho-mqtt>=2.0", "pytest>=7", "pytest-cov>=4", "ruff>=0.5", "build>=1"]
+
+[project.scripts]
+monitor-server = "monitor.server.main:main"
+monitor-agent = "monitor.client.agent:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.coverage.run]
+source = ["src/monitor"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "B", "UP"]
+ignore = ["E501"]

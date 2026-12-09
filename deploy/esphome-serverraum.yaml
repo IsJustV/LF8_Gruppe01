@@ -1,0 +1,28 @@
+# ESPHome-Beispiel: ESP8266 + DHT22, Werte per MQTT (ohne Home Assistant / API)
+# Hinweis: Board, Pin und Zugangsdaten an die Hardware anpassen.
+esphome:
+  name: serverraum-sensor
+
+esp8266:
+  board: nodemcuv2
+
+logger:
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+
+mqtt:
+  broker: 192.168.1.10          # Rechner mit Mosquitto
+  topic_prefix: serverraum      # -> serverraum/sensor/<name>/state und serverraum/status
+  # username / password, falls der Broker Anmeldung verlangt
+
+sensor:
+  - platform: dht
+    pin: D2
+    model: DHT22
+    update_interval: 30s
+    temperature:
+      name: "Temperatur"        # Topic: serverraum/sensor/temperatur/state
+    humidity:
+      name: "Luftfeuchtigkeit"  # Topic: serverraum/sensor/luftfeuchtigkeit/state
