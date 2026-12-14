@@ -98,6 +98,7 @@ class Notifier:
         lines.append(f"Details: {event.summary}")
         if event.detail:
             lines += ["", event.detail]
+            lines += ["", "Gesendet vom netten Monitoring System der Gruppe 1"]
         return "\n".join(lines) + "\n"
 
     def _try_send(self, subject: str, body: str) -> bool:
