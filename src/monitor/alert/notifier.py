@@ -114,7 +114,7 @@ class Notifier:
         cfg = self._config
         msg = EmailMessage()
         msg["From"] = cfg.sender
-        msg["To"] = "Empfängerliste Alarme:;"
+        msg["To"] = "Serveradmins:;"
         msg["Bcc"] = cfg.recipient
         msg["Subject"] = subject
         msg.set_content(body)
