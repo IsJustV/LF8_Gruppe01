@@ -116,7 +116,7 @@ class Notifier:
         msg["From"] = cfg.sender
         msg["To"] = "Empfängerliste Alarme:;"
         msg["Bcc"] = cfg.recipient
-	msg["Subject"] = subject
+        msg["Subject"] = subject
         msg.set_content(body)
         context = ssl.create_default_context()
         if cfg.security == "ssl":
