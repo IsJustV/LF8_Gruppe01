@@ -98,7 +98,7 @@ class Notifier:
         lines.append(f"Details: {event.summary}")
         if event.detail:
             lines += ["", event.detail]
-            lines += ["", "Gesendet vom netten Monitoring System der Gruppe 1"]
+        lines += ["", "Gesendet vom netten Monitoring System der Gruppe 1"]
         return "\n".join(lines) + "\n"
 
     def _try_send(self, subject: str, body: str) -> bool:
@@ -114,8 +114,9 @@ class Notifier:
         cfg = self._config
         msg = EmailMessage()
         msg["From"] = cfg.sender
-        msg["To"] = cfg.recipient
-        msg["Subject"] = subject
+        msg["To"] = "Empfängerliste Alarme:;"
+        msg["Bcc"] = cfg.recipient
+	msg["Subject"] = subject
         msg.set_content(body)
         context = ssl.create_default_context()
         if cfg.security == "ssl":
